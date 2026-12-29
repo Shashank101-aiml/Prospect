@@ -1,12 +1,12 @@
-# JobHunt-AI Unified Testing & Quality Engineering Strategy
+# Prospect Unified Testing & Quality Engineering Strategy
 
-This document outlines the testing architecture, standards, test suite composition, and execution procedures for JobHunt-AI across all four layers of the test pyramid.
+This document outlines the testing architecture, standards, test suite composition, and execution procedures for Prospect across all four layers of the test pyramid.
 
 ---
 
 ## 1. Quality Architecture Overview
 
-JobHunt-AI implements a four-tier automated testing strategy designed to provide high confidence across deterministic application code, browser user workflows, REST API contracts, and non-deterministic LLM generations.
+Prospect implements a four-tier automated testing strategy designed to provide high confidence across deterministic application code, browser user workflows, REST API contracts, and non-deterministic LLM generations.
 
 ```
                     ┌────────────────────────────┐

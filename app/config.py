@@ -3,8 +3,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     # Database Configuration (Postgres or SQLite fallback)
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/jobhunt"
-    SYNC_DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/jobhunt"
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/prospect"
+    SYNC_DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/prospect"
     
     # Redis / Celery
     REDIS_URL: str = "redis://localhost:6379/0"
@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     SMTP_USER: Optional[str] = None
     SMTP_PASSWORD: Optional[str] = None
     SMTP_SECURE: bool = False
-    FROM_EMAIL: str = "agent@jobhunt.ai"
+    FROM_EMAIL: str = "agent@prospect.ai"
     EMAIL_ENABLED: bool = False
     
     # Scraping & Automation

@@ -1,6 +1,6 @@
-# Job Hunt AI — Frontend Studio
+# Prospect — Frontend Studio
 
-A modern, responsive React + TypeScript + Vite + Tailwind CSS dashboard that integrates directly with the Job Hunt FastAPI backend.
+A modern, responsive React + TypeScript + Vite + Tailwind CSS dashboard that integrates directly with the Prospect FastAPI backend.
 
 ---
 

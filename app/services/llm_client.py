@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from app.config import settings
 
-logger = logging.getLogger("jobhunt.llm")
+logger = logging.getLogger("prospect.llm")
 
 T = TypeVar("T", bound=BaseModel)
 

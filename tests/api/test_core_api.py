@@ -13,7 +13,7 @@ class TestCoreAPI:
 
         data = response.json()
         assert data["status"] == "ok"
-        assert data["service"] == "job-hunt-api"
+        assert data["service"] == "prospect-api"
         assert "version" in data
         assert data["database"] == "ok"
         assert "vector_store" in data

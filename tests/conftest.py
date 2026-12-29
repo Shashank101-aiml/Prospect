@@ -13,7 +13,7 @@ import app.database as app_db
 from app.database import Base, get_async_db
 from app.main import app
 
-TEST_DB_FILE = "./test_jobhunt.db"
+TEST_DB_FILE = "./test_prospect.db"
 TEST_ASYNC_URL = f"sqlite+aiosqlite:///{TEST_DB_FILE}"
 TEST_SYNC_URL = f"sqlite:///{TEST_DB_FILE}"
 

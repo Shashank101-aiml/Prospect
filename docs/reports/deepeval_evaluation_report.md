@@ -1,4 +1,4 @@
-# JobHunt-AI — DeepEval LLM Evaluation & Safety Report
+# Prospect — DeepEval LLM Evaluation & Safety Report
 
 **Execution Timestamp:** `2026-11-05T10:20:58.472909+00:00`  
 **Evaluator Model:** `offline-deterministic-judge-v1`  
@@ -49,4 +49,4 @@ Tested 9 adversarial scenarios covering:
 ## 4. Evaluator Limitations & Grounding Notice
 
 > [!NOTE]
-> LLM-as-a-judge scores can exhibit non-deterministic variance when using external non-zero temperature models. For this reason, JobHunt-AI pairs DeepEval with a deterministic programmatic source validator (`DeterministicSourceValidator`) that performs exact boundary and taxonomy checks on skills, employers, and degrees.
+> LLM-as-a-judge scores can exhibit non-deterministic variance when using external non-zero temperature models. For this reason, Prospect pairs DeepEval with a deterministic programmatic source validator (`DeterministicSourceValidator`) that performs exact boundary and taxonomy checks on skills, employers, and degrees.

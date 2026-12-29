@@ -1,4 +1,4 @@
-# Playwright End-to-End Test Automation Report — JobHunt-AI
+# Playwright End-to-End Test Automation Report — Prospect
 
 **Date:** 2026-11-05  
 **Framework:** Playwright (`@playwright/test` v1.56+)  

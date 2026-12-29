@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI):
     await async_engine.dispose()
 
 app = FastAPI(
-    title="Job-hunt AI Platform API",
+    title="Prospect AI Platform API",
     description="Agentic Job Discovery, Resume Tailoring, ATS Evaluation, and Application Tracking",
     version="2.0.0",
     lifespan=lifespan,
@@ -68,7 +68,7 @@ async def health_check():
 
     return {
         "status": "ok" if db_status == "ok" else "degraded",
-        "service": "job-hunt-api",
+        "service": "prospect-api",
         "version": "2.0.0",
         "database": db_status,
         "vector_store": chroma_status,

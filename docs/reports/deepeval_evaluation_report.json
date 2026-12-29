@@ -1,6 +1,6 @@
 {
   "report_metadata": {
-    "title": "JobHunt-AI DeepEval Output Evaluation Report",
+    "title": "Prospect DeepEval Output Evaluation Report",
     "timestamp": "2026-11-05T10:20:58.472909+00:00",
     "dataset_version": "1.0.0-synthetic",
     "evaluator_model": "offline-deterministic-judge-v1",

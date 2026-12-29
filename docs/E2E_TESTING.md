@@ -1,4 +1,4 @@
-# Playwright Browser End-to-End Testing Guide — JobHunt-AI
+# Playwright Browser End-to-End Testing Guide — Prospect
 
 This document outlines the architecture, Page Object Models, test fixtures, and execution procedures for the Playwright browser test suite.
 

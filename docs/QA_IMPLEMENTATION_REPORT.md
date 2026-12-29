@@ -1,7 +1,7 @@
-# Final QA Implementation & System Verification Report — JobHunt-AI
+# Final QA Implementation & System Verification Report — Prospect
 
 **Date:** 2026-11-18  
-**Project:** JobHunt-AI (`https://github.com/Shashank101-aiml/JobHunt-AI`)  
+**Project:** Prospect (`https://github.com/Shashank101-aiml/prospect`)  
 **Engineers:** Senior AI Quality Engineer, QA Automation Architect, and Full-Stack Testing Engineer  
 **Status:** Completed & Fully Verified  
 
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-This report documents the full implementation of the QA Automation and AI Evaluation framework for JobHunt-AI. Over 5 sequential phases, the project was transformed from an application with 35 baseline unit tests into an enterprise-grade AI quality platform featuring **123 automated tests across four distinct quality layers**, achieving **100% pass rates** and **70% total code coverage**.
+This report documents the full implementation of the QA Automation and AI Evaluation framework for Prospect. Over 5 sequential phases, the project was transformed from an application with 35 baseline unit tests into an enterprise-grade AI quality platform featuring **123 automated tests across four distinct quality layers**, achieving **100% pass rates** and **70% total code coverage**.
 
 ### Quantitative Summary
 
@@ -94,7 +94,7 @@ This report documents the full implementation of the QA Automation and AI Evalua
 ## 4. Deliverables Manifest
 
 ```
-JobHunt-AI/
+prospect/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                          # Multi-job GitHub Actions CI/CD Pipeline

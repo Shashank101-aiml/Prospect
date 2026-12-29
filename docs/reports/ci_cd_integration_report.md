@@ -1,4 +1,4 @@
-# CI/CD Pipeline & Containerization Report — JobHunt-AI
+# CI/CD Pipeline & Containerization Report — Prospect
 
 **Date:** 2026-11-18  
 **Component:** CI/CD Integration & Containerization (Phase 4)  
@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary
 
-Phase 4 completes the continuous integration, continuous testing, and container packaging architecture for JobHunt-AI. The workflow automates testing across all four layers of the test pyramid (Unit, API, E2E, and LLM Evaluation) along with container build verification.
+Phase 4 completes the continuous integration, continuous testing, and container packaging architecture for Prospect. The workflow automates testing across all four layers of the test pyramid (Unit, API, E2E, and LLM Evaluation) along with container build verification.
 
 | CI Job | Purpose | Dependencies | Triggers | Artifacts Generated |
 | :--- | :--- | :--- | :--- | :--- |

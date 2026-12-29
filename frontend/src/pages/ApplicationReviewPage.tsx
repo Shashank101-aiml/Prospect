@@ -218,7 +218,7 @@ export const ApplicationReviewPage: React.FC = () => {
           <h2 className="text-lg font-bold">Mandatory Human Review Checklist</h2>
         </div>
         <p className="text-xs text-indigo-200 leading-relaxed max-w-2xl">
-          To maintain strict ethical boundaries and factual accuracy, Job Hunt requires explicit candidate confirmation
+          To maintain strict ethical boundaries and factual accuracy, Prospect requires explicit candidate confirmation
           before any application is considered submitted or delivered externally.
         </p>
 

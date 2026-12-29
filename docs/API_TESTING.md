@@ -1,4 +1,4 @@
-# Pytest + Requests Backend API Automation Guide — JobHunt-AI
+# Pytest + Requests Backend API Automation Guide — Prospect
 
 This document provides technical documentation on the automated backend API test suite implemented using Pytest and Requests.
 

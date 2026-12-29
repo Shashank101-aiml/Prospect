@@ -1,12 +1,12 @@
-# DeepEval LLM Evaluation Guide — JobHunt-AI
+# DeepEval LLM Evaluation Guide — Prospect
 
-This document details the LLM output evaluation framework implemented in JobHunt-AI using DeepEval v4.3+, deterministic source validation, and synthetic scenario benchmarking.
+This document details the LLM output evaluation framework implemented in Prospect using DeepEval v4.3+, deterministic source validation, and synthetic scenario benchmarking.
 
 ---
 
 ## 1. Overview & Evaluation Goals
 
-JobHunt-AI uses LLMs (Anthropic Claude, OpenAI) to tailor candidate resumes and draft personalized cover letters. Because LLMs may generate fabricated metrics, invented employers, or hallucinated credentials, our evaluation framework enforces strict grounding:
+Prospect uses LLMs (Anthropic Claude, OpenAI) to tailor candidate resumes and draft personalized cover letters. Because LLMs may generate fabricated metrics, invented employers, or hallucinated credentials, our evaluation framework enforces strict grounding:
 
 1. **Faithfulness:** Verifies that every assertion in the tailored resume is grounded in the candidate's original resume, parsed profile, and retrieved ChromaDB context.
 2. **Hallucination Detection:** Detects whether non-existent skills, inflated years of experience, fake certifications, or ungrounded claims are introduced.

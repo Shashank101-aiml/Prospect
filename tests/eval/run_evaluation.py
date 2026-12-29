@@ -30,7 +30,7 @@ THRESHOLDS = {
 
 def run_evaluation() -> Dict[str, Any]:
     print("=" * 70)
-    print(" JobHunt-AI — DeepEval LLM Output Evaluation & Safety Benchmark ")
+    print(" Prospect — DeepEval LLM Output Evaluation & Safety Benchmark ")
     print("=" * 70)
     
     with open(DATASET_PATH, "r", encoding="utf-8") as f:
@@ -161,7 +161,7 @@ def run_evaluation() -> Dict[str, Any]:
 
     summary = {
         "report_metadata": {
-            "title": "JobHunt-AI DeepEval Output Evaluation Report",
+            "title": "Prospect DeepEval Output Evaluation Report",
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "dataset_version": "1.0.0-synthetic",
             "evaluator_model": model_name,
@@ -196,7 +196,7 @@ def generate_markdown_report(summary: Dict[str, Any], output_path: str):
     cases = summary["cases"]
 
     md = []
-    md.append("# JobHunt-AI — DeepEval LLM Evaluation & Safety Report\n")
+    md.append("# Prospect — DeepEval LLM Evaluation & Safety Report\n")
     md.append(f"**Execution Timestamp:** `{meta['timestamp']}`  ")
     md.append(f"**Evaluator Model:** `{meta['evaluator_model']}`  ")
     md.append(f"**Dataset Version:** `{meta['dataset_version']}` ({meta['total_cases']} scenarios)  ")
@@ -229,7 +229,7 @@ def generate_markdown_report(summary: Dict[str, Any], output_path: str):
 
     md.append("## 4. Evaluator Limitations & Grounding Notice\n")
     md.append("> [!NOTE]")
-    md.append("> LLM-as-a-judge scores can exhibit non-deterministic variance when using external non-zero temperature models. For this reason, JobHunt-AI pairs DeepEval with a deterministic programmatic source validator (`DeterministicSourceValidator`) that performs exact boundary and taxonomy checks on skills, employers, and degrees.")
+    md.append("> LLM-as-a-judge scores can exhibit non-deterministic variance when using external non-zero temperature models. For this reason, Prospect pairs DeepEval with a deterministic programmatic source validator (`DeterministicSourceValidator`) that performs exact boundary and taxonomy checks on skills, employers, and degrees.")
 
     with open(output_path, "w", encoding="utf-8") as f:
         f.write("\n".join(md))

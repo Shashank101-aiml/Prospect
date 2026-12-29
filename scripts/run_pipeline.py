@@ -10,7 +10,7 @@ from app.models.resume import Resume
 from app.orchestrator.runner import run_pipeline_sync
 
 def main():
-    parser = argparse.ArgumentParser(description="Trigger end-to-end Job Hunt Pipeline CLI")
+    parser = argparse.ArgumentParser(description="Trigger end-to-end Prospect Pipeline CLI")
     parser.add_argument("--url", default=None, help="Target Job Posting URL")
     parser.add_argument("--text", default=None, help="Direct Job Description text")
     parser.add_argument("--jd_file", default=None, help="Path to text file containing Job Description")
@@ -65,7 +65,7 @@ def main():
         db.close()
 
     print(f"\n==================================================")
-    print(f"Starting Job Hunt Pipeline for Application ID: {app_id}")
+    print(f"Starting Prospect Pipeline for Application ID: {app_id}")
     print(f"Using Resume: {res_filename} (ID: {res_id})")
     print(f"Job Target: {args.url or 'Manual JD Text'}")
     print(f"==================================================\n")

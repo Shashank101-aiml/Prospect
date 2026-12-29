@@ -1,1 +1,1 @@
-# JobHunt-AI API Test Automation Package
+# Prospect API Test Automation Package

@@ -1,4 +1,4 @@
-# Pytest + Requests Backend API Automation Report — JobHunt-AI
+# Pytest + Requests Backend API Automation Report — Prospect
 
 **Date:** 2026-11-06  
 **Framework:** Pytest 9.1+ with Requests 2.32+ and `pytest-html` 4.2+  

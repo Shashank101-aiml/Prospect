@@ -1,4 +1,4 @@
-# JobHunt-AI — Advanced AI Quality Engineering & Test Automation Implementation Plan
+# Prospect — Advanced AI Quality Engineering & Test Automation Implementation Plan
 
 **Author:** Senior AI Quality Engineer & QA Automation Architect  
 **Date:** November 2026  
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-JobHunt-AI is an agentic AI job discovery, resume tailoring, ATS evaluation, and application tracking platform. An initial comprehensive architectural and testing audit was performed on the existing repository.
+Prospect is an agentic AI job discovery, resume tailoring, ATS evaluation, and application tracking platform. An initial comprehensive architectural and testing audit was performed on the existing repository.
 
 The repository contains an operational FastAPI backend, an active React + TypeScript frontend, local ONNX embeddings via ChromaDB, LangGraph pipeline orchestration, and a 35-test Pytest baseline suite. All 35 tests pass against local SQLite and mock environments.
 
@@ -25,7 +25,7 @@ This document details the audit findings, reconciles API contract differences be
 
 ### 1.1 Backend Component Architecture
 - **Framework:** FastAPI (`app/main.py`) running on Python 3.14 / 3.11+ with ASGI (Uvicorn).
-- **Database Layer:** SQLAlchemy 2.0 with asynchronous engine (`create_async_engine`) and sync engine for background workers and migrations (`alembic`). Resilient fallback: defaults to SQLite (`sqlite:///./jobhunt.db`) when PostgreSQL is unreachable.
+- **Database Layer:** SQLAlchemy 2.0 with asynchronous engine (`create_async_engine`) and sync engine for background workers and migrations (`alembic`). Resilient fallback: defaults to SQLite (`sqlite:///./prospect.db`) when PostgreSQL is unreachable.
 - **Data Models (`app/models/`):**
   - `Resume`: Stores candidate resumes, parsed skills, structured JSON profile, file metadata, and active status.
   - `Job`: Stores scraped or manually entered job descriptions, canonical URL, company, location, structured JD JSON, and status.
@@ -110,7 +110,7 @@ The test suite was executed in the workspace using Pytest:
 - **Duration:** 10.21s
 - **Python Version:** 3.14.2
 - **Warnings:** 16 deprecation warnings (Chroma OpenTelemetry asyncio coroutine warning; SQLAlchemy `datetime.utcnow()` deprecation).
-- **Database Engine Used:** Local SQLite fallback (`test_jobhunt.db`), cleanly created and disposed per session.
+- **Database Engine Used:** Local SQLite fallback (`test_prospect.db`), cleanly created and disposed per session.
 
 ### 3.2 Existing Test Breakdown by File
 1. `tests/test_api_endpoints.py` (4 tests): Health check, resume upload/list, job manual creation/list, full application lifecycle.
@@ -155,7 +155,7 @@ The test suite was executed in the workspace using Pytest:
 
 ```mermaid
 flowchart TD
-    subgraph SUT["JobHunt-AI Application Under Test"]
+    subgraph SUT["Prospect Application Under Test"]
         FE["React + Vite Frontend (Port 5173)"]
         BE["FastAPI Backend (Port 8000)"]
         DB["SQLite / PostgreSQL"]
@@ -300,7 +300,7 @@ flowchart TD
 - `@types/node` (already present)
 
 ### 7.3 Environment Variables
-- `DATABASE_URL`: `sqlite:///./jobhunt.db` (test default: `sqlite:///./test_jobhunt.db`)
+- `DATABASE_URL`: `sqlite:///./prospect.db` (test default: `sqlite:///./test_prospect.db`)
 - `CHROMA_PERSIST_DIR`: `./chroma_db` (test default: `./test_chroma_db`)
 - `LLM_PROVIDER`: `anthropic` / `openai`
 - `ANTHROPIC_API_KEY`: Evaluation / app key (optional for deterministic tests)

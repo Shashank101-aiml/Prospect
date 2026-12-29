@@ -1,4 +1,4 @@
-# Job Hunt: Real-World AI Job Search & Application Platform
+# Prospect: Real-World AI Job Search & Application Platform
 
 A reliable, evidence-based AI platform that ingests real candidate resumes, parses live job descriptions, generates dense vector embeddings via ChromaDB, performs transparent ATS scoring, produces factually grounded tailored resumes, and tracks applications honestly through explicit human-in-the-loop workflows.
 
@@ -6,7 +6,7 @@ A reliable, evidence-based AI platform that ingests real candidate resumes, pars
 
 ## 1. What the Application Actually Does
 
-Job Hunt is **not** a placeholder demo or mock scraper. It provides complete, verified pipelines for real-world job hunting:
+Prospect is **not** a placeholder demo or mock scraper. It provides complete, verified pipelines for real-world job hunting:
 
 - **Multi-Format Resume Ingestion**: Ingests real PDF, DOCX, and TXT files. Deterministically parses contact info (email, phone, LinkedIn, GitHub), categorizes 200+ industry skills, chunks experience and education, and saves both raw and normalized JSON profiles to PostgreSQL / SQLite.
 - **Dynamic Job Description Ingestion**: Extracts job titles, company names, work model (remote/hybrid/onsite), minimum years of experience, salary ranges, required vs. preferred qualifications, and keywords from unstructured text or URLs without hardcoded assumptions.
@@ -79,9 +79,9 @@ Create a `.env` file in the project root. A safe template is provided at `.env.e
 
 ```bash
 # Database Configuration
-# If PostgreSQL is unavailable, system automatically falls back to local SQLite (jobhunt.db)
-DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/jobhunt
-SYNC_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/jobhunt
+# If PostgreSQL is unavailable, system automatically falls back to local SQLite (prospect.db)
+DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/prospect
+SYNC_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/prospect
 
 # Redis Configuration (Optional, for Celery workers)
 REDIS_URL=redis://localhost:6379/0
@@ -123,7 +123,7 @@ SMTP_FROM_EMAIL=your-email@example.com
 1. **Clone the repository**:
    ```bash
    git clone <repo-url>
-   cd Job-hunt
+   cd prospect
    ```
 
 2. **Create and activate a virtual environment**:

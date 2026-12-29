@@ -20,7 +20,7 @@ def create_resilient_sync_engine():
             pass
         return eng
     except Exception as e:
-        sqlite_fallback = "sqlite:///./jobhunt.db"
+        sqlite_fallback = "sqlite:///./prospect.db"
         print(f"[Database Notice] PostgreSQL is unreachable or authentication failed ({e}). Falling back to local SQLite ({sqlite_fallback}) for development.")
         return create_engine(sqlite_fallback, connect_args={"check_same_thread": False})
 
@@ -33,7 +33,7 @@ def create_resilient_async_engine():
             pass
         return create_async_engine(settings.DATABASE_URL, **get_engine_args(settings.DATABASE_URL))
     except Exception:
-        sqlite_async_fallback = "sqlite+aiosqlite:///./jobhunt.db"
+        sqlite_async_fallback = "sqlite+aiosqlite:///./prospect.db"
         return create_async_engine(sqlite_async_fallback, connect_args={"check_same_thread": False})
 
 # Async engine & session for FastAPI routes

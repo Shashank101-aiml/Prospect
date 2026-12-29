@@ -52,7 +52,7 @@ def send_followup_reminder(app_id: int):
             f"This is an automated reminder regarding your application for {job_name} at {app_record.company or 'the company'}.\n"
             f"Job Link: {app_record.job_url}\n\n"
             f"It has been 3 business days since submission. Consider checking in on your application status.\n\n"
-            f"Best regards,\nJob-hunt AI Assistant"
+            f"Best regards,\nProspect AI Assistant"
         )
 
         success, msg = send_email(to_email=candidate_email, subject=subject, body=body)

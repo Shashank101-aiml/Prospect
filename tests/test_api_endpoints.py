@@ -5,7 +5,7 @@ def test_health_check_endpoint(client):
     response = client.get("/health")
     assert response.status_code == 200
     data = response.json()
-    assert data["service"] == "job-hunt-api"
+    assert data["service"] == "prospect-api"
     assert "vector_store" in data
     assert "llm_provider" in data
 

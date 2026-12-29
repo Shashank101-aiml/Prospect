@@ -18,7 +18,7 @@ class APITestClient:
         self.session = requests.Session()
         self.session.headers.update({
             "Accept": "application/json",
-            "User-Agent": "JobHunt-API-TestSuite/2.0",
+            "User-Agent": "Prospect-API-TestSuite/2.0",
         })
 
     def request(self, method: str, endpoint: str, **kwargs) -> requests.Response:
