@@ -29,10 +29,13 @@ env:
   PYTHON_VERSION: '3.11'
   NODE_VERSION: '20'
   DATABASE_URL: 'sqlite+aiosqlite:///./data/ci_test.db'
+  SYNC_DATABASE_URL: 'sqlite:///./data/ci_test.db'
   ENVIRONMENT: 'test'
   SCRAPER_TIMEOUT_SECONDS: '10'
-  ANTHROPIC_API_KEY: 'ci-mock-anthropic-key-no-cost'
-  OPENAI_API_KEY: 'ci-mock-openai-key-no-cost'
+  LLM_PROVIDER: 'none'
+  ANTHROPIC_API_KEY: ''
+  OPENAI_API_KEY: ''
+  DEEPEVAL_TELEMETRY_OPT_OUT: 'YES'
 
 jobs:
   # =========================================================================
@@ -62,7 +65,7 @@ jobs:
 
       - name: Run Pytest Unit & Integration Tests with Coverage
         run: |
-          pytest tests/ -m "not api and not eval" -v --cov=app --cov-report=xml:coverage.xml --cov-report=term-missing
+          python -m pytest tests/ --ignore=tests/api --ignore=tests/eval -v --cov=app --cov-report=xml:coverage.xml --cov-report=term-missing
 
       - name: Upload Coverage Artifact
         uses: actions/upload-artifact@v4
@@ -100,16 +103,16 @@ jobs:
 
       - name: Start FastAPI Test Server
         run: |
-          python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 &
           echo "Waiting for FastAPI server to become healthy..."
-          timeout 30s bash -c 'until curl -sf http://127.0.0.1:8000/health; do sleep 1; done'
+          timeout 60s bash -c 'until curl -sf http://127.0.0.1:8000/health; do sleep 1; done'
           echo "FastAPI test server is ready!"
 
       - name: Run Pytest + Requests API Automation Suite
         env:
           API_BASE_URL: 'http://127.0.0.1:8000'
         run: |
-          pytest tests/api/ -v --html=docs/reports/api_test_report.html --self-contained-html
+          python -m pytest tests/api/ -v --html=docs/reports/api_test_report.html --self-contained-html
 
       - name: Upload API Test Report
         uses: actions/upload-artifact@v4
@@ -159,8 +162,8 @@ jobs:
 
       - name: Start FastAPI Backend
         run: |
-          python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 &
-          timeout 30s bash -c 'until curl -sf http://127.0.0.1:8000/health; do sleep 1; done'
+          python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+          timeout 60s bash -c 'until curl -sf http://127.0.0.1:8000/health; do sleep 1; done'
 
       - name: Run Playwright E2E Tests
         working-directory: frontend
@@ -213,7 +216,7 @@ jobs:
 
       - name: Run Pytest Schema & Adversarial LLM Guardrail Tests
         run: |
-          pytest tests/eval/test_safety_adversarial.py tests/eval/test_schema_validation.py -v
+          python -m pytest tests/eval/ -v
 
       - name: Upload DeepEval Report
         uses: actions/upload-artifact@v4
