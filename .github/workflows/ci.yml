@@ -128,7 +128,8 @@ jobs:
   e2e-tests:
     name: Playwright Browser End-to-End Tests
     needs: unit-tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -158,6 +159,8 @@ jobs:
 
       - name: Install Playwright Chromium with OS Dependencies
         working-directory: frontend
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: npx playwright install --with-deps chromium
 
       - name: Start FastAPI Backend
