@@ -1,5 +1,13 @@
 from app.models.resume import Resume
 from app.models.job import Job
 from app.models.application import Application, ApplicationEvent
+from app.models.github_scan import GitHubProfileScan, ScannedRepository
 
-__all__ = ["Resume", "Job", "Application", "ApplicationEvent"]
+__all__ = [
+    "Resume",
+    "Job",
+    "Application",
+    "ApplicationEvent",
+    "GitHubProfileScan",
+    "ScannedRepository",
+]

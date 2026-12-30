@@ -27,6 +27,10 @@ class ChromaClient:
             name="job_postings",
             embedding_function=self.embedding_fn
         )
+        self.repo_collection = self.client.get_or_create_collection(
+            name="github_repo_chunks",
+            embedding_function=self.embedding_fn
+        )
 
     def add_resume(self, resume_id: int, raw_text: str, profile: Optional[Dict[str, Any]] = None):
         """
@@ -155,6 +159,85 @@ class ChromaClient:
         """Removes all chunks associated with a job_id."""
         try:
             self.job_collection.delete(where={"job_id": job_id})
+        except Exception:
+            pass
+
+    def add_repo_scan(self, scan_id: int, repositories: List[Dict[str, Any]], resume_id: Optional[int] = None):
+        """Indexes scanned GitHub repository summaries, stacks, and commits for semantic retrieval."""
+        self.delete_repo_scan(scan_id)
+        if not repositories:
+            return
+
+        docs: List[str] = []
+        metas: List[Dict[str, Any]] = []
+        ids: List[str] = []
+
+        for idx, repo in enumerate(repositories):
+            name = repo.get("repo_name", f"repo_{idx}")
+            stack = ", ".join(repo.get("detected_stack", []))
+            summary = repo.get("readme_summary") or repo.get("description") or ""
+            commits = "; ".join(repo.get("commit_highlights", [])[:5])
+            doc_text = (
+                f"GitHub Repository: {name}. "
+                f"Verified Stack: {stack or 'N/A'}. "
+                f"Summary: {summary[:600]}. "
+                f"Recent Commits: {commits[:400]}"
+            ).strip()
+            meta: Dict[str, Any] = {
+                "scan_id": scan_id,
+                "repo_name": name,
+                "quality_score": float(repo.get("quality_score", 0.0)),
+            }
+            if resume_id is not None:
+                meta["resume_id"] = resume_id
+            docs.append(doc_text)
+            metas.append(meta)
+            ids.append(f"gh_scan_{scan_id}_repo_{idx}")
+
+        if docs:
+            self.repo_collection.upsert(documents=docs, metadatas=metas, ids=ids)
+
+    def search_similar_repo_evidence(
+        self,
+        query: str,
+        scan_id: Optional[int] = None,
+        n_results: int = 3,
+    ) -> List[Dict[str, Any]]:
+        """Retrieves the most semantically relevant scanned GitHub repository chunks."""
+        count = self.repo_collection.count()
+        if count == 0 or not query.strip():
+            return []
+
+        where_filter = {"scan_id": scan_id} if scan_id is not None else None
+        limit = min(n_results, count)
+        try:
+            results = self.repo_collection.query(
+                query_texts=[query],
+                n_results=limit,
+                where=where_filter,
+            )
+        except Exception as e:
+            print(f"Error querying GitHub repo chunks in ChromaDB: {e}")
+            return []
+
+        matched: List[Dict[str, Any]] = []
+        if results and "documents" in results and results["documents"]:
+            docs = results["documents"][0]
+            metas = results["metadatas"][0] if "metadatas" in results else [{}] * len(docs)
+            dists = results["distances"][0] if "distances" in results else [0.0] * len(docs)
+            for doc, meta, dist in zip(docs, metas, dists):
+                matched.append({
+                    "text": doc,
+                    "metadata": meta,
+                    "distance": float(dist),
+                    "similarity": round(max(0.0, 1.0 - (float(dist) / 2.0)), 4),
+                })
+        return matched
+
+    def delete_repo_scan(self, scan_id: int):
+        """Removes all repo chunks associated with a scan_id."""
+        try:
+            self.repo_collection.delete(where={"scan_id": scan_id})
         except Exception:
             pass
 

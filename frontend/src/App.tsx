@@ -8,6 +8,7 @@ import { TailorPage } from './pages/TailorPage';
 import { ApplicationsPage } from './pages/ApplicationsPage';
 import { ApplicationReviewPage } from './pages/ApplicationReviewPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { PortfolioPage } from './pages/PortfolioPage';
 
 export function App() {
   return (
@@ -16,6 +17,7 @@ export function App() {
         <Route path="/" element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="resumes" element={<ResumesPage />} />
+          <Route path="portfolio" element={<PortfolioPage />} />
           <Route path="jobs" element={<JobsPage />} />
           <Route path="match" element={<MatchPage />} />
           <Route path="tailor" element={<TailorPage />} />

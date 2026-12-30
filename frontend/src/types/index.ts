@@ -150,6 +150,93 @@ export interface MatchEvaluationResponse {
   min_years_experience?: number;
 }
 
+export interface EngineeringSignals {
+  has_readme: boolean;
+  readme_length: number;
+  has_tests: boolean;
+  has_ci: boolean;
+  has_docker: boolean;
+  has_lint_or_types: boolean;
+  has_license: boolean;
+  has_env_example: boolean;
+  dependency_count: number;
+  recent_commit_count: number;
+}
+
+export interface ScannedRepository {
+  id: number;
+  repo_name: string;
+  full_name: string;
+  repo_url: string;
+  description?: string;
+  is_fork: boolean;
+  primary_language?: string;
+  stars: number;
+  forks_count: number;
+  last_pushed_at?: string;
+  detected_stack: string[];
+  engineering_signals: EngineeringSignals;
+  quality_score: number;
+  quality_breakdown: Record<string, number>;
+  commit_highlights: string[];
+  readme_summary?: string;
+  improvements: string[];
+}
+
+export interface GitHubScanResponse {
+  id: number;
+  resume_id?: number;
+  github_username: string;
+  overall_portfolio_score: number;
+  repos_scanned: number;
+  aggregated_skills: string[];
+  summary?: {
+    repos_with_tests?: number;
+    repos_with_ci?: number;
+    repos_with_docker?: number;
+    total_stars?: number;
+  };
+  rate_limit_remaining?: number;
+  scanned_at: string;
+  repositories: ScannedRepository[];
+}
+
+export interface RepoMatchDetail {
+  repo_name: string;
+  repo_url: string;
+  quality_score: number;
+  role_relevance_score: number;
+  matched_jd_skills: string[];
+  improvements: string[];
+}
+
+export interface RepoRoleEvaluationResponse {
+  scan_id: number;
+  github_username: string;
+  job_title: string;
+  company?: string;
+  base_ats_score: number;
+  repo_backed_potential_score: number;
+  score_uplift: number;
+  portfolio_quality_score: number;
+  matched_in_resume_and_code: string[];
+  undocumented_strengths: string[];
+  missing_everywhere: string[];
+  repo_matches: RepoMatchDetail[];
+  resume_recommendations: string[];
+  repo_recommendations: string[];
+}
+
+export interface CommitToBulletsResponse {
+  repo_name: string;
+  repo_url: string;
+  mode: string;
+  verified_stack: string[];
+  source_commits: string[];
+  bullets: string[];
+  grounding_note: string;
+}
+
 export interface DashboardStats {
   total_jobs: number;
   total_applications: number;

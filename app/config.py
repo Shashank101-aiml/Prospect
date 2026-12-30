@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     # Scraping & Automation
     ENABLE_PLAYWRIGHT: bool = False
     SCRAPER_TIMEOUT_SECONDS: int = 15
+
+    # GitHub Portfolio Scanner
+    GITHUB_TOKEN: Optional[str] = None
+    GITHUB_TIMEOUT_SECONDS: int = 15
     
     # Candidate Defaults
     CANDIDATE_NAME: Optional[str] = None

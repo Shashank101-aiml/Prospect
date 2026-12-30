@@ -10,6 +10,7 @@ import {
   Settings,
   CheckCircle2,
   AlertCircle,
+  GitBranch,
 } from 'lucide-react';
 import { resumeApi } from '../../services/resumeApi';
 import { Resume } from '../../types';
@@ -31,6 +32,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const navItems = [
     { to: '/', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/resumes', label: 'Resume Manager', icon: FileText },
+    { to: '/portfolio', label: 'GitHub Portfolio', icon: GitBranch },
     { to: '/jobs', label: 'Job Discovery', icon: Briefcase },
     { to: '/match', label: 'Match & ATS Analysis', icon: Sparkles },
     { to: '/tailor', label: 'Resume Tailoring', icon: Wand2 },
