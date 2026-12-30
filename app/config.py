@@ -10,10 +10,11 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
     
     # LLM Settings
-    LLM_PROVIDER: str = "anthropic"  # "anthropic", "openai", "none"
+    LLM_PROVIDER: str = "anthropic"  # "anthropic", "openai", "ollama", "lmstudio", "none"
     ANTHROPIC_API_KEY: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
     LLM_MODEL: str = "claude-3-haiku-20240307"
+    LLM_BASE_URL: Optional[str] = None
     
     # Chroma Vector Store
     CHROMA_PERSIST_DIR: str = "./chroma_db"

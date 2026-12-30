@@ -3,5 +3,13 @@ from app.api.routes_apply import router as apply_router
 from app.api.routes_applications import router as applications_router
 from app.api.routes_jobs import router as jobs_router
 from app.api.routes_github import router as github_router
+from app.api.routes_settings import router as settings_router
 
-__all__ = ["resume_router", "apply_router", "applications_router", "jobs_router", "github_router"]
+__all__ = [
+    "resume_router",
+    "apply_router",
+    "applications_router",
+    "jobs_router",
+    "github_router",
+    "settings_router",
+]

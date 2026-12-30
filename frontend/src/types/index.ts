@@ -237,6 +237,27 @@ export interface CommitToBulletsResponse {
   grounding_note: string;
 }
 
+export interface LLMSettings {
+  provider: string;
+  model: string;
+  base_url?: string | null;
+  is_configured: boolean;
+  is_local: boolean;
+  has_anthropic_key: boolean;
+  has_openai_key: boolean;
+  supported_providers: string[];
+}
+
+export interface LLMConnectionTestResponse {
+  ok: boolean;
+  provider: string;
+  model: string;
+  base_url?: string | null;
+  latency_ms: number;
+  available_models: string[];
+  message: string;
+}
+
 export interface DashboardStats {
   total_jobs: number;
   total_applications: number;

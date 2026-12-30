@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.database import async_engine, Base
-from app.api import resume_router, apply_router, applications_router, jobs_router, github_router
+from app.api import resume_router, apply_router, applications_router, jobs_router, github_router, settings_router
 from app.vector_store.chroma_client import chroma_client
 from app.services.llm_client import llm_client
 from app.config import settings
@@ -49,6 +49,7 @@ app.include_router(jobs_router, prefix="/api/v1", tags=["Jobs"])
 app.include_router(apply_router, prefix="/api/v1", tags=["Apply"])
 app.include_router(applications_router, prefix="/api/v1", tags=["Applications"])
 app.include_router(github_router, prefix="/api/v1", tags=["GitHub Portfolio"])
+app.include_router(settings_router, prefix="/api/v1", tags=["Settings"])
 
 @app.get("/health")
 async def health_check():
@@ -74,8 +75,9 @@ async def health_check():
         "database": db_status,
         "vector_store": chroma_status,
         "llm_provider": {
-            "provider": settings.LLM_PROVIDER,
-            "model": settings.LLM_MODEL,
+            "provider": llm_client.provider,
+            "model": llm_client.model,
+            "base_url": llm_client.base_url,
             "is_configured": llm_client.is_configured()
         },
         "email_service": {

@@ -8,9 +8,12 @@ import {
   RefreshCw,
   ExternalLink,
   AlertTriangle,
+  CheckCircle2,
+  PlugZap,
+  Save,
 } from 'lucide-react';
 import { healthApi } from '../services/healthApi';
-import { HealthStatus } from '../types';
+import { HealthStatus, LLMConnectionTestResponse, LLMSettings } from '../types';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { StatusBadge } from '../components/ui/Badge';
 import { extractErrorMessage } from '../lib/api';
@@ -21,17 +24,95 @@ export const SettingsPage: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Runtime LLM Provider Studio State
+  const [llmSettings, setLlmSettings] = useState<LLMSettings | null>(null);
+  const [provider, setProvider] = useState('none');
+  const [model, setModel] = useState('heuristic-offline');
+  const [baseUrl, setBaseUrl] = useState('');
+  const [apiKey, setApiKey] = useState('');
+  const [savingLlm, setSavingLlm] = useState(false);
+  const [testingLlm, setTestingLlm] = useState(false);
+  const [llmFeedback, setLlmFeedback] = useState<LLMConnectionTestResponse | null>(null);
+  const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
+
+  const PROVIDER_DEFAULTS: Record<string, { model: string; baseUrl: string }> = {
+    none: { model: 'heuristic-offline', baseUrl: '' },
+    ollama: { model: 'llama3.2', baseUrl: 'http://localhost:11434/v1' },
+    lmstudio: { model: 'local-model', baseUrl: 'http://localhost:1234/v1' },
+    anthropic: { model: 'claude-3-haiku-20240307', baseUrl: '' },
+    openai: { model: 'gpt-4o-mini', baseUrl: '' },
+  };
+
   const fetchHealth = async () => {
     try {
       setRefreshing(true);
       setError(null);
-      const data = await healthApi.getHealth();
-      setHealth(data);
+      const [healthData, llmData] = await Promise.all([
+        healthApi.getHealth(),
+        healthApi.getLLMSettings().catch(() => null),
+      ]);
+      setHealth(healthData);
+      if (llmData) {
+        setLlmSettings(llmData);
+        setProvider(llmData.provider);
+        setModel(llmData.model);
+        setBaseUrl(llmData.base_url || '');
+      }
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
       setLoading(false);
       setRefreshing(false);
+    }
+  };
+
+  const handleProviderChange = (nextProvider: string) => {
+    setProvider(nextProvider);
+    const defaults = PROVIDER_DEFAULTS[nextProvider] || { model: '', baseUrl: '' };
+    setModel(defaults.model);
+    setBaseUrl(defaults.baseUrl);
+    setLlmFeedback(null);
+    setSaveSuccess(null);
+  };
+
+  const handleSaveLlm = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      setSavingLlm(true);
+      setError(null);
+      setSaveSuccess(null);
+      const updated = await healthApi.updateLLMSettings({
+        provider,
+        model: model.trim() || undefined,
+        base_url: baseUrl.trim() || undefined,
+        api_key: apiKey.trim() || undefined,
+      });
+      setLlmSettings(updated);
+      setApiKey('');
+      setSaveSuccess(`Saved runtime LLM provider: ${updated.provider} (${updated.model}).`);
+      const refreshedHealth = await healthApi.getHealth();
+      setHealth(refreshedHealth);
+    } catch (err) {
+      setError(extractErrorMessage(err));
+    } finally {
+      setSavingLlm(false);
+    }
+  };
+
+  const handleTestConnection = async () => {
+    try {
+      setTestingLlm(true);
+      setError(null);
+      const res = await healthApi.testLLMConnection({
+        provider,
+        model: model.trim() || undefined,
+        base_url: baseUrl.trim() || undefined,
+      });
+      setLlmFeedback(res);
+    } catch (err) {
+      setError(extractErrorMessage(err));
+    } finally {
+      setTestingLlm(false);
     }
   };
 
@@ -158,6 +239,150 @@ export const SettingsPage: React.FC = () => {
                 <StatusBadge status={health?.email_service.enabled ? 'active' : 'draft'} />
               </div>
             </div>
+          </div>
+
+          {/* Runtime AI / Local LLM Provider Studio */}
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-indigo-600" />
+                  AI & Local LLM Provider Studio (Ollama / LM Studio / Cloud)
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Switch between zero-cost on-device models (Ollama, LM Studio), hosted cloud APIs, or offline deterministic heuristics without restarting the server.
+                </p>
+              </div>
+              {llmSettings && (
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100 self-start sm:self-auto">
+                  Active: {llmSettings.provider} · {llmSettings.model}
+                </span>
+              )}
+            </div>
+
+            {saveSuccess && (
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-800 text-xs font-semibold">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                <span>{saveSuccess}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSaveLlm} className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">Provider</label>
+                  <select
+                    value={provider}
+                    onChange={(e) => handleProviderChange(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="none">Offline Heuristic (No LLM)</option>
+                    <option value="ollama">Ollama (Local Free Model)</option>
+                    <option value="lmstudio">LM Studio (Local Free Model)</option>
+                    <option value="anthropic">Anthropic Claude (Cloud)</option>
+                    <option value="openai">OpenAI GPT (Cloud)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">Model Name</label>
+                  <input
+                    type="text"
+                    value={model}
+                    onChange={(e) => setModel(e.target.value)}
+                    placeholder="e.g. llama3.2, qwen2.5:7b, claude-3-haiku-20240307"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                {(provider === 'ollama' || provider === 'lmstudio') ? (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">Local Server Base URL</label>
+                    <input
+                      type="url"
+                      value={baseUrl}
+                      onChange={(e) => setBaseUrl(e.target.value)}
+                      placeholder="http://localhost:11434/v1"
+                      className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
+                    />
+                  </div>
+                ) : (provider === 'anthropic' || provider === 'openai') ? (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Session API Key (Optional Override)
+                    </label>
+                    <input
+                      type="password"
+                      value={apiKey}
+                      onChange={(e) => setApiKey(e.target.value)}
+                      placeholder={
+                        (provider === 'anthropic' && llmSettings?.has_anthropic_key) ||
+                        (provider === 'openai' && llmSettings?.has_openai_key)
+                          ? '•••••••• (Key already configured)'
+                          : 'Paste API key (kept in memory only)'
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex items-end">
+                    <p className="text-xs text-slate-500 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 w-full">
+                      Runs 100% offline with zero API keys or local model servers.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={handleTestConnection}
+                  disabled={testingLlm}
+                  className="px-4 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
+                >
+                  <PlugZap className="w-4 h-4" />
+                  <span>{testingLlm ? 'Testing...' : 'Test Connection'}</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingLlm}
+                  className="px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>{savingLlm ? 'Saving...' : 'Save Provider'}</span>
+                </button>
+              </div>
+            </form>
+
+            {llmFeedback && (
+              <div
+                className={`p-4 rounded-xl border text-xs space-y-2 ${
+                  llmFeedback.ok
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : 'bg-amber-50 border-amber-200 text-amber-900'
+                }`}
+              >
+                <div className="flex items-center justify-between font-semibold">
+                  <span>{llmFeedback.message}</span>
+                  {llmFeedback.latency_ms > 0 && <span>{llmFeedback.latency_ms} ms</span>}
+                </div>
+                {llmFeedback.available_models.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="text-[11px] font-semibold">Discovered models:</span>
+                    {llmFeedback.available_models.map((m, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setModel(m)}
+                        className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 font-mono text-[11px]"
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Job Source Architecture & Policies Table */}
